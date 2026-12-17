@@ -48,8 +48,10 @@ images/sidebar/*.png
 images/photography/*.png
 images/photography/*.jpg
 images/photography/convert-images.py
+images/preview/*.png
 Gemfile.lock
 games copy.html
+*.psd
 
 # old pages
 _publications.md

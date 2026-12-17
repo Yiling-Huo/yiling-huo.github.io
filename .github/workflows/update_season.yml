@@ -24,8 +24,17 @@ jobs:
         run: |
           current_season=$(awk '/hyde-theme:/ {getline; print}' _config.yml | awk '{print $2}')
           echo "Current season: $current_season"
+
           next_season=$(bash script/advance_season.sh "$current_season")
+          echo "Next season: $next_season"
+
+          # Update the theme skin in _config.yml
           sed -i '/hyde-theme:/ {n; s/skin: .*/skin: '$next_season'/}' _config.yml
+
+          # Update the Open Graph preview image
+          sed -i "s|<meta property=\"og:image\" content=\"https://yiling-huo.github.io/images/preview/preview-$current_season.webp\">|<meta property=\"og:image\" content=\"https://yiling-huo.github.io/images/preview/preview-$next_season.webp\">|" _includes/head.html
+          sed -i "s|<meta property=\"twitter:image\" content=\"https://yiling-huo.github.io/images/preview/preview-$current_season.webp\">|<meta property=\"twitter:image\" content=\"https://yiling-huo.github.io/images/preview/preview-$next_season.webp\">|" _includes/head.html
+
 
       - name: Commit and Push
         run: |
